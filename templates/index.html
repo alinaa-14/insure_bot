@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Insurance Chatbot</title>
+</head>
+<body>
+  <h1>Insurance Chatbot</h1>
+  <form id="chat-form">
+    <input type="text" id="question" name="question" placeholder="Enter your question" required>
+    <button type="submit">Ask</button>
+  </form>
+  <p id="answer"></p>
+
+  <script>
+    const form = document.getElementById("chat-form");
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const question = document.getElementById("question").value;
+
+      const response = await fetch("/ask", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ question: question })  // Send JSON body
+      });
+
+      const data = await response.json();
+      document.getElementById("answer").textContent = "Chatbot: " + data.answer;
+    });
+  </script>
+</body>
+</html>
